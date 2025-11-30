@@ -1,9 +1,9 @@
 .header {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e5e7eb;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .title {
@@ -12,7 +12,14 @@
   color: #111827;
 }
 
-.subtitle {
-  font-size: 14px;
-  color: #6b7280;
+.titleDark {
+  font-size: 24px;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
