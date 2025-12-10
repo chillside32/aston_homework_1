@@ -1,0 +1,22 @@
+.container {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 12px;
+  color: #111827;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.item {
+  margin-bottom: 6px;
+  list-style: disc;
+}
+
+.dark {
+  color: #e2e8f0;
+  
+}

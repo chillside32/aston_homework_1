@@ -8,7 +8,11 @@ interface ModalProps extends PropsWithChildren {
   onClose: () => void;
 }
 
-export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+const Modal: React.FC<ModalProps> & {
+  Header: React.FC<PropsWithChildren>;
+  Body: React.FC<PropsWithChildren>;
+  Footer: React.FC<PropsWithChildren>;
+} = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null;
 
   return ReactDOM.createPortal(
@@ -20,3 +24,15 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
     document.body
   );
 };
+
+Modal.Header = ({ children }) => (
+  <div className={styles.header}>{children}</div>
+);
+
+Modal.Body = ({ children }) => <div className={styles.body}>{children}</div>;
+
+Modal.Footer = ({ children }) => (
+  <div className={styles.footer}>{children}</div>
+);
+
+export { Modal };

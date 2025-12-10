@@ -18,15 +18,22 @@
   animation: modalContentShow 0.2s ease-out;
 }
 
-.content h2 {
-  margin: 0 0 12px;
+.header {
+  margin-bottom: 12px;
   font-size: 20px;
+  font-weight: 600;
 }
 
-.content p {
-  margin: 0;
-  font-size: 14px;
+.body {
+  font-size: 15px;
   line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 @keyframes modalOverlayShow {
