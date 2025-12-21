@@ -1,15 +1,19 @@
-import React from "react";
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, PropsWithChildren } from "react";
 import styles from "./Button.module.css";
 import { useTheme } from "../../lib/theme/useTheme";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
+type ButtonProps = PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>;
 
-export const Button: React.FC<ButtonProps> = ({ children, ...props }) => {
+export const Button = ({
+  children,
+  type = "button",
+  ...props
+}: ButtonProps) => {
   const { theme } = useTheme();
   const className = theme === "dark" ? styles.buttonDark : styles.button;
+
   return (
-    <button className={className} {...props}>
+    <button type={type} className={className} {...props}>
       {children}
     </button>
   );

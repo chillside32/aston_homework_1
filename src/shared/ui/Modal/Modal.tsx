@@ -1,23 +1,32 @@
-import React from "react";
-import type { PropsWithChildren } from "react";
-import ReactDOM from "react-dom";
+import type { PropsWithChildren, MouseEventHandler, FC } from "react";
+import { createPortal } from "react-dom";
 import styles from "./Modal.module.css";
 
-interface ModalProps extends PropsWithChildren {
+type ModalProps = PropsWithChildren<{
   isOpen: boolean;
   onClose: () => void;
-}
+}>;
 
-const Modal: React.FC<ModalProps> & {
-  Header: React.FC<PropsWithChildren>;
-  Body: React.FC<PropsWithChildren>;
-  Footer: React.FC<PropsWithChildren>;
-} = ({ isOpen, onClose, children }) => {
+type ModalComponent = FC<ModalProps> & {
+  Header: FC<PropsWithChildren>;
+  Body: FC<PropsWithChildren>;
+  Footer: FC<PropsWithChildren>;
+};
+
+export const Modal: ModalComponent = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null;
 
-  return ReactDOM.createPortal(
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.content} onClick={(e) => e.stopPropagation()}>
+  const handleOverlayClick: MouseEventHandler<HTMLDivElement> = () => {
+    onClose();
+  };
+
+  const handleContentClick: MouseEventHandler<HTMLDivElement> = (e) => {
+    e.stopPropagation();
+  };
+
+  return createPortal(
+    <div className={styles.overlay} onClick={handleOverlayClick}>
+      <div className={styles.content} onClick={handleContentClick}>
         {children}
       </div>
     </div>,
@@ -34,5 +43,3 @@ Modal.Body = ({ children }) => <div className={styles.body}>{children}</div>;
 Modal.Footer = ({ children }) => (
   <div className={styles.footer}>{children}</div>
 );
-
-export { Modal };

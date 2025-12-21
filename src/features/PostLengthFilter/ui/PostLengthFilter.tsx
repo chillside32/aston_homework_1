@@ -1,18 +1,19 @@
-import React from "react";
+import type { ChangeEventHandler } from "react";
 import styles from "./PostLengthFilter.module.css";
 import { useTheme } from "../../../shared/lib/theme/useTheme";
 
-interface PostLengthFilterProps {
+type PostLengthFilterProps = {
   value: number;
   onChange: (value: number) => void;
-}
+};
 
-export const PostLengthFilter: React.FC<PostLengthFilterProps> = ({
+export const PostLengthFilter = ({
   value,
   onChange,
-}) => {
+}: PostLengthFilterProps) => {
   const { theme } = useTheme();
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+
+  const handleChange: ChangeEventHandler<HTMLInputElement> = (event) => {
     const raw = event.target.value;
 
     if (raw === "") {
