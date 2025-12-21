@@ -3,9 +3,9 @@ import type { Post } from "../../../../entities/post/model/types";
 
 // временные мок-данные,
 const postsMock: Post[] = [
-  { id: 1, title: "Первый пост", body: "Это тело первого поста" },
-  { id: 2, title: "Второй пост", body: "Это тело второго поста" },
-  { id: 3, title: "Третий пост", body: "Это тело третьего поста" },
+  { userId: 1, id: 1, title: "Первый пост", body: "Это тело первого поста" },
+  { userId: 1, id: 2, title: "Второй пост", body: "Это тело второго поста" },
+  { userId: 2, id: 3, title: "Третий пост", body: "Это тело третьего поста" },
 ];
 
 interface UsePostsResult {

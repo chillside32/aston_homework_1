@@ -1,5 +1,9 @@
 import type { FC } from "react";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+} from "react-router-dom";
 import App from "../../App";
 import { PostsPage } from "../../../pages/PostPage";
 import { PostDetailsPage } from "../../../pages/PostDetailsPage";
@@ -13,6 +17,10 @@ const router = createBrowserRouter([
     path: "/",
     element: <App />,
     children: [
+      {
+        index: true,
+        element: <Navigate to="/posts" replace />,
+      },
       {
         path: "posts",
         element: <PostsPage />,
