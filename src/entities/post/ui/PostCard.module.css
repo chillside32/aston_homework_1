@@ -3,13 +3,27 @@
   border: 1px solid #e5e7eb;
   padding: 16px 18px;
   background: #ffffff;
-  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
 
-.card:hover {
-  border-color: #6366f1;
-  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.18);
+.cardDark {
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+  padding: 16px 18px;
+  background: #020617;
+}
+
+.card, .cardDark {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+ .card:hover,
+.cardDark:hover {
   transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.4);
 }
 
 .title {
@@ -19,8 +33,21 @@
   margin-bottom: 6px;
 }
 
+.titleDark {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin-bottom: 6px;
+}
+
 .body {
   font-size: 14px;
   color: #4b5563;
+  line-height: 1.5;
+}
+
+.bodyDark {
+  font-size: 14px;
+  color: #9ca3af;
   line-height: 1.5;
 }
