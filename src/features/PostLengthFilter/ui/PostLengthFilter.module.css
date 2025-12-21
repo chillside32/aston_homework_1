@@ -1,0 +1,36 @@
+.label {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #111827;
+}
+
+.input {
+  width: 80px;
+  border-radius: 12px;
+
+  border: 1px solid #c7d2fe;
+  background: transparent;
+  color: #111827;
+
+  font: inherit;
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  border-color: #6366f1;
+}
+
+
+.dark .label {
+  color: #e2e8f0; 
+}
+
+.dark .input {
+  border-color: #4b5563;
+  color: #e2e8f0;
+}

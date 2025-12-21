@@ -1,0 +1,31 @@
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.4); 
+}
+
+.dark {
+  border-bottom-color: rgba(30, 64, 175, 0.4);
+} 
+
+.tab {
+  position: relative;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  text-decoration: none;
+  color: #6b7280; 
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.tab:hover {
+  background-color: rgba(148, 163, 184, 0.15);
+}
+
+.active {
+  color: #111827; 
+  background-color: rgba(129, 140, 248, 0.15); 
+  font-weight: 500;
+}
